@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqs } from '../data/faqs';
+
+
+// FAQ structured data for richer search results.
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+---
+<BaseLayout
+  title="FAQ"
+  description="Answers to common questions for owners, investors, and tenants of Storm Venture Partners."
+>
+  <PageHero
+    eyebrow="Questions & answers"
+    title="Frequently asked questions"
+    subtitle="Answers for owners and investors, current residents, and general inquiries. Don't see your question? Contact Storm."
+  />
+
+  <section class="section">
+    <div class="container container-narrow">
+      <Faq items={faqs} segmented />
+      <div class="support-cta">
+        <p>
+          No answer listed here? <a href="/contact">Contact Storm</a> and we will
+          point you to the right next step.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Still have questions?" body="Reach our team and we'll help you find the answer." />
+
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</BaseLayout>
+
+<style>
+  .support-cta {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .support-cta p {
+    margin: 0;
+  }
+</style>

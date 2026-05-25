@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import MarketCard from '../components/MarketCard.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { markets } from '../data/site';
+
+const sharedStandards = [
+  {
+    title: 'Same operating standards',
+    description: 'Every market runs on the same disciplined processes and reporting—no franchised inconsistency.',
+  },
+  {
+    title: 'Local market awareness',
+    description: 'Pricing and leasing decisions reflect the realities of each metro, not a one-size template.',
+  },
+  {
+    title: 'One accountable partner',
+    description: 'Whether your properties sit in Texas or Florida, you work with one team and one point of accountability.',
+  },
+];
+---
+<BaseLayout
+  title="Market Coverage"
+  description="Storm Venture Partners serves San Antonio, Dallas, Austin, Tampa, and Jacksonville with consistent, owner-first property management standards."
+>
+  <PageHero
+    eyebrow="Where we operate"
+    title="One firm, five high-growth markets"
+    subtitle="Storm manages properties across Texas and Florida with consistent standards—so portfolio owners get the same quality of operations in every market."
+    primaryLabel="Discuss your property"
+    primaryHref="/contact"
+  />
+
+  <section class="section">
+    <div class="container">
+      <SectionIntro
+        eyebrow="Markets served"
+        heading="Texas &amp; Florida coverage"
+        body="We focus on markets with strong rental demand and room for disciplined operators to add value."
+      />
+      <div class="grid grid-3">
+        {markets.map((m) => <MarketCard market={m} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--muted">
+    <div class="container">
+      <SectionIntro
+        eyebrow="Consistency"
+        heading="Shared standards across every market"
+        align="center"
+      />
+      <div class="grid grid-3">
+        {sharedStandards.map((s) => <FeatureCard title={s.title} description={s.description} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Have a property in one of these markets?"
+    body="Let's talk about how Storm would manage it."
+    primaryLabel="Contact Storm"
+  />
+</BaseLayout>

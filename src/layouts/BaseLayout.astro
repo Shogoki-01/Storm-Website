@@ -1,0 +1,114 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, markets } from '../data/site';
+import { isPlaceholder } from '../data/helpers';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Path-relative canonical, defaults to current URL. */
+  canonicalPath?: string;
+  /** Suppress org/service-area JSON-LD (e.g. utility pages). */
+  noStructuredData?: boolean;
+  ogType?: string;
+}
+const {
+  title,
+  description = site.description,
+  canonicalPath,
+  noStructuredData = false,
+  ogType = 'website',
+} = Astro.props;
+
+const fullTitle =
+  title === site.companyName ? title : `${title} | ${site.companyName}`;
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, site.url).href;
+const ogImage = new URL(site.ogImage, site.url).href;
+
+// --- Organization + service-area structured data ---
+// Address is omitted from JSON-LD until real business metadata is confirmed.
+const areaServed = markets.map((m) => ({
+  '@type': 'City',
+  name: m.name,
+}));
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: site.companyName,
+  description: site.description,
+  url: site.url,
+  email: site.contactEmail,
+  areaServed,
+  ...(isPlaceholder(site.phone) ? {} : { telephone: site.phone }),
+  knowsAbout: [
+    'Property management',
+    'Real estate investing',
+    'Leasing',
+    'Tenant placement',
+    'Rent collection',
+    'Maintenance coordination',
+  ],
+};
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Property Management',
+  provider: { '@type': 'Organization', name: site.companyName, url: site.url },
+  areaServed,
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.companyName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+
+    {
+      !noStructuredData && (
+        <>
+          <script is:inline type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+          <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+        </>
+      )
+    }
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

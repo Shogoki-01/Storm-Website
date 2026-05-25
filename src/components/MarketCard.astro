@@ -1,0 +1,27 @@
+---
+import type { Market } from '../data/site';
+interface Props {
+  market: Market;
+}
+const { market } = Astro.props;
+---
+<article class="card card--hover market-card">
+  <span class="market-region">{market.region}</span>
+  <h3>{market.name}</h3>
+  <p>{market.blurb}</p>
+</article>
+
+<style>
+  .market-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .market-region {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+</style>

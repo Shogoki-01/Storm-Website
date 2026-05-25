@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+
+# build outputs
+dist/
+.astro/
+.next/
+
+# Python / virtualenv
+__pycache__/
+.venv/
+venv/
+
+# local env / deploy metadata
+.env
+.env.*
+!.env.example
+!.env.sample
+.vercel/
+
+# caches / logs
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/
+
+# local scratch / reports proof artifacts
+tmp/
+
+# local vendored skills / reference corpora (not app surface)
+reference/

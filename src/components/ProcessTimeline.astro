@@ -1,0 +1,68 @@
+---
+import type { ProcessStep } from '../data/services';
+interface Props {
+  steps: ProcessStep[];
+}
+const { steps } = Astro.props;
+---
+<ol class="timeline">
+  {
+    steps.map((s) => (
+      <li class="timeline-step">
+        <span class="timeline-num">{s.step}</span>
+        <div>
+          <h3>{s.title}</h3>
+          <p>{s.description}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    counter-reset: step;
+  }
+  .timeline-step {
+    position: relative;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border);
+  }
+  .timeline-num {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--navy-900);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.9rem;
+  }
+  .timeline-step h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.35rem;
+  }
+  .timeline-step p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  @media (max-width: 900px) {
+    .timeline {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .timeline {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+/** Safety-first emergency callout for the maintenance guidance page. */
+---
+<aside class="emergency" role="note" aria-label="Emergency guidance">
+  <div class="emergency-badge" aria-hidden="true">!</div>
+  <div>
+    <h3>Is this an emergency?</h3>
+    <p>
+      If anyone is in danger or there is a life-threatening situation—fire, gas
+      leak, or medical emergency—<strong>call 911 first.</strong>
+    </p>
+    <p class="emergency-sub">
+      For urgent property issues that threaten safety or risk major damage
+      (active flooding, no heat in freezing weather, sewage backup), follow the
+      emergency steps below immediately rather than submitting a standard request.
+    </p>
+  </div>
+</aside>
+
+<style>
+  .emergency {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    background: #fff5f5;
+    border: 1px solid #fca5a5;
+    border-left: 5px solid #dc2626;
+    border-radius: var(--radius);
+    padding: 1.5rem 1.6rem;
+  }
+  .emergency-badge {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #dc2626;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.3rem;
+  }
+  .emergency h3 {
+    color: #991b1b;
+    margin-bottom: 0.4rem;
+  }
+  .emergency p {
+    margin: 0 0 0.6rem;
+    color: #7f1d1d;
+  }
+  .emergency-sub {
+    color: #9a3a3a !important;
+    font-size: 0.95rem;
+  }
+  .emergency p:last-child {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { markets } from '../data/site';
+
+const principles = [
+  {
+    title: 'Operational discipline',
+    description: 'Consistent process and documentation over improvisation—so service stays reliable as we scale.',
+  },
+  {
+    title: 'Owner-first decisions',
+    description: 'We manage with the owner’s return and asset value as the priority, communicated clearly.',
+  },
+  {
+    title: 'Direct communication',
+    description: 'Proactive, plain-spoken updates. You should never have to chase us for an answer.',
+  },
+  {
+    title: 'Respect for residents',
+    description: 'A fair, responsive resident experience protects retention and the property’s reputation.',
+  },
+];
+---
+<BaseLayout
+  title="About"
+  description="Storm Venture Partners is a property management partner built for owners and investors, with disciplined operations across five high-growth markets."
+>
+  <PageHero
+    eyebrow="About Storm"
+    title="A property management partner built for owners"
+    subtitle="Storm Venture Partners exists to give owners and investors operationally capable, investor-aware management—without the inconsistency that comes from generic, residential-broker-style service."
+    primaryLabel="Talk to Storm"
+    primaryHref="/contact"
+  />
+
+  <section class="section">
+    <div class="container container-narrow">
+      <SectionIntro eyebrow="Our approach" heading="Why Storm exists" />
+      <div class="stack" style="color:var(--text-muted);">
+        <p>
+          Too many owners experience property management as a black box—slow
+          communication, unclear reporting, and inconsistent operations. Storm
+          Venture Partners was built to be the opposite: a disciplined operating
+          partner that treats your property like the investment it is.
+        </p>
+        <p>
+          We pair market-aware leasing with structured onboarding, reliable
+          collections, coordinated maintenance, and clear reporting. The result
+          is management you can trust to protect both your asset and your time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--muted">
+    <div class="container">
+      <SectionIntro eyebrow="How we operate" heading="Operating principles" />
+      <div class="grid grid-4">
+        {principles.map((p) => <FeatureCard title={p.title} description={p.description} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container-narrow">
+      <SectionIntro eyebrow="The team" heading="Operator credibility" />
+      <div class="bio-note">
+        <p>
+          Storm keeps this page focused on the operating standards owners and
+          residents experience directly: disciplined execution, clear
+          communication, and market-aware property management.
+        </p>
+        <p>
+          Fit is established through the service model, market coverage, and a
+          direct conversation about the property itself.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container text-center">
+      <SectionIntro
+        eyebrow="Market presence"
+        heading="Operating across five markets"
+        body={`Serving ${markets.map((m) => m.name).join(', ')}—with the same standards in every one.`}
+        align="center"
+      />
+      <p><a href="/market-coverage" style="color:#fff;text-decoration:underline;">See full market coverage →</a></p>
+    </div>
+  </section>
+
+  <CtaBand heading="Let's talk about your property." body="Start a conversation with Storm today." />
+</BaseLayout>
+
+<style>
+  .bio-note {
+    border: 1px solid var(--border);
+    background: var(--bg-muted);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+    color: var(--text-muted);
+  }
+  .bio-note p {
+    margin: 0;
+  }
+  .bio-note p + p {
+    margin-top: 0.75rem;
+  }
+</style>

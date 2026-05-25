@@ -1,0 +1,76 @@
+---
+import Button from './Button.astro';
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  /** 'utility' uses a lighter, more direct treatment for tenant pages. */
+  variant?: 'default' | 'utility';
+}
+const {
+  eyebrow,
+  title,
+  subtitle,
+  primaryLabel,
+  primaryHref,
+  secondaryLabel,
+  secondaryHref,
+  variant = 'default',
+} = Astro.props;
+---
+<section class={`page-hero page-hero--${variant}`}>
+  <div class="container container-narrow">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {subtitle && <p class="lead">{subtitle}</p>}
+    {
+      (primaryLabel || secondaryLabel) && (
+        <div class="page-hero-actions">
+          {primaryLabel && primaryHref && (
+            <Button href={primaryHref} variant={variant === 'utility' ? 'primary' : 'on-dark'}>
+              {primaryLabel}
+            </Button>
+          )}
+          {secondaryLabel && secondaryHref && (
+            <Button href={secondaryHref} variant={variant === 'utility' ? 'secondary' : 'ghost-dark'}>
+              {secondaryLabel}
+            </Button>
+          )}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+  .page-hero--default {
+    background: linear-gradient(160deg, var(--navy-900), var(--navy-950));
+    color: var(--text-on-dark);
+  }
+  .page-hero--default h1 {
+    color: #fff;
+  }
+  .page-hero--default .lead {
+    color: var(--text-on-dark-muted);
+  }
+  .page-hero--default .eyebrow {
+    color: var(--blue-300);
+  }
+  .page-hero--utility {
+    background: var(--bg-muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .page-hero-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+  }
+</style>

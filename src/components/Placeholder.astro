@@ -1,0 +1,27 @@
+---
+/**
+ * Explicit, visible placeholder marker for production values that are not yet
+ * finalized (portal URL, maintenance destination, trust assets, business
+ * metadata). Renders an obvious badge + note so QA can find and replace them.
+ *
+ * `inline` renders a compact badge for use within a line of copy.
+ */
+interface Props {
+  label: string;
+  inline?: boolean;
+}
+const { label, inline = false } = Astro.props;
+---
+{
+  inline ? (
+    <span class="placeholder-tag" title="Pending production value">⚠ {label}</span>
+  ) : (
+    <div class="placeholder-note">
+      <span class="placeholder-tag">⚠ Placeholder</span>
+      <p style="margin:0.6rem 0 0;">
+        <strong>{label}</strong> — pending final input. Replace before launch.
+      </p>
+      <slot />
+    </div>
+  )
+}

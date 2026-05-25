@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import MarketCard from '../components/MarketCard.astro';
+import QuickActionCard from '../components/QuickActionCard.astro';
+import ProcessTimeline from '../components/ProcessTimeline.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, markets } from '../data/site';
+import { coreServices, ownerProcess } from '../data/services';
+import { faqs } from '../data/faqs';
+import { externalReady } from '../data/helpers';
+
+const homeFaqs = faqs.filter((f) => f.audience !== 'general').slice(0, 4);
+const portalHref = externalReady(site.portalUrl) ? site.portalUrl : '/pay-rent';
+const portalExternal = externalReady(site.portalUrl);
+---
+<BaseLayout
+  title={site.companyName}
+  description={site.description}
+  canonicalPath="/"
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Property management for owners &amp; investors</span>
+        <h1>Disciplined property management built to protect your investment.</h1>
+        <p class="lead">
+          Storm Venture Partners manages single properties and growing portfolios
+          across five high-growth markets—pairing market-aware leasing with clear
+          reporting and responsive operations.
+        </p>
+        <div class="hero-actions">
+          <Button href="/contact" variant="on-dark">Request a Management Conversation</Button>
+          <Button href="/owner-investor-services" variant="ghost-dark">See Owner Services</Button>
+        </div>
+        <p class="hero-tenant">
+          Current resident?
+          <a href="/tenant-resources">Explore Tenant Resources</a>
+          <span aria-hidden="true">·</span>
+          <a
+            href={portalHref}
+            target={portalExternal ? '_blank' : undefined}
+            rel={portalExternal ? 'noopener noreferrer' : undefined}
+          >Open Tenant Portal</a>
+        </p>
+      </div>
+      <div class="hero-trust">
+        <TrustStrip />
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE OVERVIEW -->
+  <section class="section">
+    <div class="container">
+      <SectionIntro
+        eyebrow="What we manage"
+        heading="Full-service management, focused on owner outcomes"
+        body="Every part of the operation is built to protect your asset, reduce vacancy, and keep you informed."
+      />
+      <div class="grid grid-3">
+        {coreServices.slice(0, 3).map((s) => <FeatureCard title={s.title} description={s.description} />)}
+      </div>
+      <div class="grid grid-2" style="margin-top:1.5rem;">
+        {coreServices.slice(3).map((s) => <FeatureCard title={s.title} description={s.description} />)}
+      </div>
+      <div style="margin-top:2rem;">
+        <Button href="/services" variant="secondary">Explore all services</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET SNAPSHOT -->
+  <section class="section section--dark">
+    <div class="container">
+      <SectionIntro
+        eyebrow="Market coverage"
+        heading="One firm. Five high-growth markets."
+        body="Consistent operating standards across Texas and Florida—no franchised hand-offs, no inconsistent service."
+      />
+      <div class="grid grid-3 market-grid">
+        {markets.slice(0, 3).map((m) => <MarketCard market={m} />)}
+      </div>
+      <div class="grid grid-2 market-grid" style="margin-top:1.5rem;">
+        {markets.slice(3).map((m) => <MarketCard market={m} />)}
+      </div>
+      <div style="margin-top:2rem;">
+        <Button href="/market-coverage" variant="on-dark">See full market coverage</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW STORM OPERATES -->
+  <section class="section section--muted">
+    <div class="container">
+      <SectionIntro
+        eyebrow="How Storm operates"
+        heading="A clear path from first conversation to active management"
+        body="We keep onboarding structured and communication consistent so you always know what happens next."
+      />
+      <ProcessTimeline steps={ownerProcess} />
+    </div>
+  </section>
+
+  <!-- TENANT UTILITY BAND -->
+  <section class="section tenant-band">
+    <div class="container">
+      <SectionIntro
+        eyebrow="For residents"
+        heading="Tenant resources, made simple"
+        body="Already renting with a Storm-managed property? Get to the right place fast."
+      />
+      <div class="grid grid-3">
+        <QuickActionCard
+          title="Pay Rent / Portal Access"
+          description="Pay rent and manage your account in the secure resident portal."
+          href="/pay-rent"
+          cta="Go to portal access"
+        />
+        <QuickActionCard
+          title="Maintenance Request Guidance"
+          description="Learn how to report an issue and what counts as an emergency."
+          href="/maintenance-request-guidance"
+          cta="Review guidance"
+        />
+        <QuickActionCard
+          title="Tenant Resources"
+          description="Common tasks, response expectations, and where to get help."
+          href="/tenant-resources"
+          cta="Open resources"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ PREVIEW -->
+  <section class="section section--muted">
+    <div class="container container-narrow">
+      <SectionIntro
+        eyebrow="Questions"
+        heading="Answers for owners and tenants"
+        align="center"
+      />
+      <Faq items={homeFaqs} />
+      <p class="text-center" style="margin-top:1.5rem;">
+        <a href="/faq">See the full FAQ →</a>
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Let's talk about your property."
+    body="Tell us about your property and goals. We'll follow up with clear next steps."
+    primaryLabel="Talk to Storm"
+    primaryHref="/contact"
+    secondaryLabel="See Owner Services"
+    secondaryHref="/owner-investor-services"
+  />
+</BaseLayout>
+
+<style>
+  .hero {
+    background: radial-gradient(1200px 600px at 75% -10%, rgba(37, 99, 235, 0.35), transparent 60%),
+      linear-gradient(160deg, var(--navy-900), var(--navy-950));
+    color: var(--text-on-dark);
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero h1 {
+    color: #fff;
+    max-width: 16ch;
+  }
+  .hero .lead {
+    color: var(--text-on-dark-muted);
+  }
+  .hero .eyebrow {
+    color: var(--blue-300);
+  }
+  .hero-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+  }
+  .hero-tenant {
+    margin-top: 1.6rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--border-dark);
+    font-size: 0.95rem;
+    color: var(--text-on-dark-muted);
+  }
+  .hero-tenant a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .hero-tenant span {
+    margin-inline: 0.4rem;
+    color: var(--slate-500);
+  }
+  .market-grid :global(.card) {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--border-dark);
+    color: var(--text-on-dark);
+  }
+  .market-grid :global(.card h3) {
+    color: #fff;
+  }
+  .market-grid :global(.card p) {
+    color: var(--text-on-dark-muted);
+  }
+  .tenant-band {
+    border-top: 4px solid var(--accent);
+  }
+  @media (max-width: 900px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+  }
+</style>

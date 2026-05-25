@@ -1,0 +1,243 @@
+---
+import { site, primaryNav } from '../data/site';
+import { externalReady } from '../data/helpers';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const portalHref = externalReady(site.portalUrl) ? site.portalUrl : '/pay-rent';
+const portalExternal = externalReady(site.portalUrl);
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label={`${site.companyName} home`}>
+      <span class="brand-mark" aria-hidden="true">SV</span>
+      <span class="brand-name">
+        Storm Venture <span class="brand-sub">Partners</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        {
+          primaryNav.map((item) => {
+            const active =
+              currentPath === item.href ||
+              (item.href !== '/' && currentPath.startsWith(item.href));
+            return (
+              <li>
+                <a href={item.href} aria-current={active ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a
+        class="portal-link"
+        href={portalHref}
+        target={portalExternal ? '_blank' : undefined}
+        rel={portalExternal ? 'noopener noreferrer' : undefined}
+      >
+        {site.tenantPortalLabel}
+      </a>
+      <a class="btn btn--primary header-cta" href="/contact">{site.primaryCtaLabel}</a>
+    </div>
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile">
+      <ul>
+        {primaryNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="mobile-actions">
+      <a
+        class="btn btn--secondary"
+        href={portalHref}
+        target={portalExternal ? '_blank' : undefined}
+        rel={portalExternal ? 'noopener noreferrer' : undefined}
+      >
+        {site.tenantPortalLabel}
+      </a>
+      <a class="btn btn--primary" href="/contact">{site.primaryCtaLabel}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 72px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--navy-900);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--blue-500), var(--navy-800));
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+  .brand-name {
+    font-size: 1.05rem;
+    line-height: 1.1;
+  }
+  .brand-sub {
+    color: var(--slate-500);
+    font-weight: 600;
+  }
+
+  .primary-nav {
+    margin-left: auto;
+  }
+  .primary-nav ul {
+    display: flex;
+    gap: 1.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .primary-nav a {
+    color: var(--slate-700);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.4rem 0;
+    border-bottom: 2px solid transparent;
+  }
+  .primary-nav a:hover,
+  .primary-nav a[aria-current='page'] {
+    color: var(--navy-900);
+    border-bottom-color: var(--accent);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+  .portal-link {
+    color: var(--slate-700);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .portal-link:hover {
+    color: var(--accent-strong);
+  }
+  .header-cta {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin-inline: auto;
+    background: var(--navy-900);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .menu-toggle[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .mobile-menu {
+    border-top: 1px solid var(--border);
+    background: #fff;
+    padding: 1rem clamp(1.1rem, 4vw, 2rem) 1.5rem;
+  }
+  .mobile-menu ul {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+  .mobile-menu li a {
+    display: block;
+    padding: 0.7rem 0;
+    color: var(--navy-900);
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+  }
+  .mobile-actions {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  @media (max-width: 1024px) {
+    .primary-nav,
+    .header-actions {
+      display: none;
+    }
+    .menu-toggle {
+      display: flex;
+    }
+  }
+  @media (min-width: 1025px) {
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    if (menu) menu.hidden = open;
+    toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+  });
+</script>

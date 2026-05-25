@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import QuickActionCard from '../components/QuickActionCard.astro';
+import { site } from '../data/site';
+import { externalReady, mailto } from '../data/helpers';
+
+const portalReady = externalReady(site.portalUrl);
+const portalHref = portalReady ? site.portalUrl : '/pay-rent';
+
+const tasks = [
+  {
+    title: 'Pay rent',
+    description: 'Make a payment or set up recurring payments through the secure resident portal.',
+  },
+  {
+    title: 'Update your contact info',
+    description: 'Keep your phone and email current so we can reach you about your residency.',
+  },
+  {
+    title: 'Report a maintenance issue',
+    description: 'Follow the maintenance guidance to submit non-emergency requests the right way.',
+  },
+  {
+    title: 'Review lease questions',
+    description: 'Check the FAQ for common lease, payment, and move-out questions.',
+  },
+];
+---
+<BaseLayout
+  title="Tenant Resources"
+  description="Resident resources from Storm Venture Partners—pay rent, access the portal, submit maintenance requests, and find answers fast."
+  noStructuredData
+>
+  <PageHero
+    variant="utility"
+    eyebrow="For residents"
+    title="Tenant Resources"
+    subtitle="Everything you need in one place. Pick the action you came for and we'll get you there quickly."
+  />
+
+  <!-- QUICK ACTIONS -->
+  <section class="section">
+    <div class="container">
+      <SectionIntro heading="Quick actions" eyebrow="Get there fast" />
+      <div class="grid grid-3">
+        <QuickActionCard
+          title="Pay Rent"
+          description="Pay through the secure resident portal."
+          href={portalHref}
+          cta={portalReady ? 'Open portal' : 'Portal access'}
+          external={portalReady}
+        />
+        <QuickActionCard
+          title="Portal Access"
+          description="Log in to manage your account and payments."
+          href="/pay-rent"
+          cta="Go to portal access"
+        />
+        <QuickActionCard
+          title="Maintenance Guidance"
+          description="How to report issues and what counts as an emergency."
+          href="/maintenance-request-guidance"
+          cta="Review guidance"
+        />
+        <QuickActionCard
+          title="FAQ"
+          description="Answers to common resident questions."
+          href="/faq"
+          cta="Read the FAQ"
+        />
+        <QuickActionCard
+          title="Contact Storm"
+          description="Can't find what you need? Reach our team."
+          href="/contact"
+          cta="Contact us"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMON TASKS -->
+  <section class="section section--muted">
+    <div class="container">
+      <SectionIntro heading="Common resident tasks" eyebrow="Resident info" />
+      <div class="grid grid-2">
+        {
+          tasks.map((t) => (
+            <div class="card">
+              <h3>{t.title}</h3>
+              <p style="color:var(--text-muted);margin:0;">{t.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPECTATIONS + HELP -->
+  <section class="section">
+    <div class="container container-narrow">
+      <div class="card help-card">
+        <h3>What to expect</h3>
+        <p>
+          We aim to respond to resident requests promptly during business hours.
+          Emergency maintenance issues follow a separate, faster process—see the
+          <a href="/maintenance-request-guidance">Maintenance Request Guidance</a>.
+        </p>
+        <p class="support-line">
+          Need help locating the right resource? Start with the quick actions
+          above, or
+          <a href={mailto('Resident support request')}>email Storm directly</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .help-card {
+    border-left: 4px solid var(--accent);
+  }
+  .help-card h3 {
+    margin-bottom: 0.5rem;
+  }
+  .help-card p {
+    color: var(--text-muted);
+  }
+  .support-line {
+    margin-bottom: 0;
+  }
+</style>

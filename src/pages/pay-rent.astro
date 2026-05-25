@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import { site } from '../data/site';
+import { externalReady, mailto } from '../data/helpers';
+
+const portalReady = externalReady(site.portalUrl);
+---
+<BaseLayout
+  title="Pay Rent / Portal Access"
+  description="Pay rent and manage your account through the Storm Venture Partners secure resident portal."
+  noStructuredData
+>
+  <PageHero
+    variant="utility"
+    eyebrow="For residents"
+    title="Pay Rent / Portal Access"
+    subtitle="Use the secure resident portal for rent payments and account access."
+  />
+
+  <section class="section">
+    <div class="container container-narrow stack">
+      <!-- PORTAL ACTION -->
+      <div class="card portal-card">
+        <h2>Open the resident portal</h2>
+        <p>
+          The secure resident portal is where you pay rent, set up recurring
+          payments, and manage your account.
+        </p>
+        {
+          portalReady ? (
+            <>
+              <Button href={site.portalUrl} external>Open Tenant Portal</Button>
+              <p class="leaving-note">
+                You are leaving the Storm Venture Partners website and opening
+                the resident portal.
+              </p>
+            </>
+          ) : (
+            <>
+              <div class="support-note">
+                <strong>Portal access support</strong>
+                <p style="margin:0.5rem 0 0;font-size:0.92rem;">
+                  Online portal access is handled directly by our team at this stage.
+                  If you need rent-payment access or account help, request assistance below and we'll route you quickly.
+                </p>
+              </div>
+              <div style="margin-top:1rem;">
+                <Button href={mailto('Portal access request')}>Request portal access by email</Button>
+              </div>
+            </>
+          )
+        }
+      </div>
+
+      <!-- WHAT YOU CAN DO -->
+      <div>
+        <h3>What you can do in the portal</h3>
+        <ul class="portal-list">
+          <li>Pay rent securely online</li>
+          <li>Set up automatic recurring payments</li>
+          <li>Review your payment history</li>
+          <li>Update your account and contact details</li>
+        </ul>
+      </div>
+
+      <!-- TROUBLESHOOTING -->
+      <div class="card support-card">
+        <h3>Trouble logging in or paying?</h3>
+        <p>
+          If you run into login or payment issues, don't worry—reach out and
+          we'll help you get access.
+          <a href={mailto('Portal login / payment issue')}>Email Storm</a> or
+          visit <a href="/contact">Contact</a>.
+        </p>
+      </div>
+
+      <!-- SECONDARY LINKS -->
+      <div class="secondary-links">
+        <a href="/tenant-resources">← Back to Tenant Resources</a>
+        <a href="/maintenance-request-guidance">Maintenance Request Guidance →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .portal-card {
+    border-top: 4px solid var(--accent);
+  }
+  .portal-card h2 {
+    margin-bottom: 0.5rem;
+  }
+  .portal-card p {
+    color: var(--text-muted);
+  }
+  .leaving-note {
+    font-size: 0.88rem;
+    margin: 0.9rem 0 0;
+  }
+  .portal-list {
+    color: var(--text-muted);
+  }
+  .portal-list li {
+    margin-bottom: 0.45rem;
+  }
+  .support-card {
+    border-left: 4px solid var(--accent);
+  }
+  .support-note {
+    border: 1px solid var(--border);
+    background: var(--bg-muted);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+    color: var(--text-muted);
+  }
+  .support-card h3 {
+    margin-bottom: 0.4rem;
+  }
+  .support-card p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .secondary-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-weight: 600;
+  }
+</style>

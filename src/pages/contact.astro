@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+import { isPlaceholder, telLink } from '../data/helpers';
+
+const tel = telLink();
+const addressReady = !isPlaceholder(site.address.line1);
+---
+<BaseLayout
+  title="Contact"
+  description="Contact Storm Venture Partners. Owner, investor, tenant, and general inquiries route directly to our team."
+  noStructuredData
+>
+  <PageHero
+    eyebrow="Get in touch"
+    title="Contact Storm Venture Partners"
+    subtitle="Whether you're an owner exploring management, a resident who needs help, or just have a question—send a message and we'll follow up as soon as possible."
+  />
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div>
+        <SectionIntro
+          eyebrow="Send a message"
+          heading="Tell us how we can help"
+          body="Choose what describes you below. All inquiries route directly to our team."
+        />
+        <ContactForm defaultInquiry="general" />
+      </div>
+
+      <aside class="contact-aside">
+        <h3>Direct contact</h3>
+        <ul class="contact-details">
+          <li>
+            <span class="contact-label">Email</span>
+            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          </li>
+          <li>
+            <span class="contact-label">Phone</span>
+            {tel ? <a href={tel}>{site.phone}</a> : <span>Email our team and we’ll direct you to the right contact.</span>}
+          </li>
+          <li>
+            <span class="contact-label">Office</span>
+            {
+              addressReady ? (
+                <span>{site.address.line1}, {site.address.city}, {site.address.state} {site.address.zip}</span>
+              ) : (
+                <span>Office details shared directly with owners, investors, and residents as needed</span>
+              )
+            }
+          </li>
+        </ul>
+
+        <div class="aside-note">
+          <h4>Are you a current resident?</h4>
+          <p>
+            For rent payments and maintenance, the fastest paths are
+            <a href="/pay-rent">Pay Rent / Portal Access</a> and
+            <a href="/maintenance-request-guidance">Maintenance Guidance</a>.
+          </p>
+        </div>
+
+        <p class="response-note">
+          We aim to follow up as quickly as possible. For urgent maintenance
+          emergencies, see the
+          <a href="/maintenance-request-guidance">emergency guidance</a> first.
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .contact-aside {
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    position: sticky;
+    top: 90px;
+  }
+  .contact-aside h3 {
+    margin-bottom: 1rem;
+  }
+  .contact-details {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .contact-details li {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .contact-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate-500);
+  }
+  .aside-note {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+  }
+  .aside-note h4 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+  }
+  .aside-note p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+  .response-note {
+    margin: 1.25rem 0 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .contact-aside {
+      position: static;
+    }
+  }
+</style>

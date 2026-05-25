@@ -1,0 +1,231 @@
+---
+/**
+ * v1 contact form.
+ *
+ * No backend handler exists in v1, so this is a robust mailto baseline:
+ * on submit the fields are composed into a pre-filled email to
+ * site.contactEmail (didier@stormvp.com). A honeypot field guards against
+ * basic spam, and the UI shows clear success / error states. When a server
+ * endpoint is added later, swap the submit handler to POST to it.
+ */
+import { site, markets } from '../data/site';
+
+interface Props {
+  /** Pre-selects the inquiry type, e.g. on the Owner/Investor page. */
+  defaultInquiry?: 'owner_investor' | 'tenant' | 'general';
+  compact?: boolean;
+}
+const { defaultInquiry = 'owner_investor', compact = false } = Astro.props;
+---
+<form class="contact-form" id="contact-form" data-email={site.contactEmail} novalidate>
+  <div class="field-row">
+    <div class="field">
+      <label for="inquiryType">I am a…</label>
+      <select id="inquiryType" name="inquiryType">
+        <option value="owner_investor" selected={defaultInquiry === 'owner_investor'}>Owner / Investor</option>
+        <option value="tenant" selected={defaultInquiry === 'tenant'}>Tenant</option>
+        <option value="general" selected={defaultInquiry === 'general'}>General inquiry</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="market">Market of interest</label>
+      <select id="market" name="market">
+        <option value="">Select a market</option>
+        {markets.map((m) => <option value={m.name}>{m.name}</option>)}
+        <option value="Other">Other / Not listed</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="fullName">Full name <span aria-hidden="true">*</span></label>
+      <input id="fullName" name="fullName" type="text" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for="email">Email <span aria-hidden="true">*</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
+    </div>
+  </div>
+
+  {!compact && (
+    <div class="field-row">
+      <div class="field">
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" />
+      </div>
+      <div class="field">
+        <label for="propertyType">Property type (optional)</label>
+        <input id="propertyType" name="propertyType" type="text" placeholder="Single-family, multifamily, portfolio…" />
+      </div>
+    </div>
+  )}
+
+  <div class="field">
+    <label for="message">How can we help? <span aria-hidden="true">*</span></label>
+    <textarea id="message" name="message" rows={compact ? 3 : 5} required></textarea>
+  </div>
+
+  <!-- Honeypot: hidden from humans, bots tend to fill it. -->
+  <div class="hp" aria-hidden="true">
+    <label for="company">Company (leave blank)</label>
+    <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="form-footer">
+    <button type="submit" class="btn btn--primary">Send to Storm</button>
+    <p class="form-hint">
+      Your message opens a pre-filled email to <strong>{site.contactEmail}</strong>.
+    </p>
+  </div>
+
+  <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+  <noscript>
+    <p class="form-hint">
+      JavaScript is disabled. Email us directly at
+      <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+    </p>
+  </noscript>
+</form>
+
+<style>
+  .contact-form {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy-900);
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--accent);
+    outline: 2px solid var(--blue-300);
+    outline-offset: 0;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form-footer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .form-hint {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+  .form-status {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  .form-status.is-success {
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    color: #065f46;
+  }
+  .form-status.is-error {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+  }
+  @media (max-width: 620px) {
+    .field-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+
+  function show(msg: string, ok: boolean) {
+    if (!status) return;
+    status.textContent = msg;
+    status.hidden = false;
+    status.classList.toggle('is-success', ok);
+    status.classList.toggle('is-error', !ok);
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+
+    // Honeypot tripped — silently pretend success without sending.
+    if ((data.get('company') as string)?.trim()) {
+      show('Thanks. Your message has been sent to Storm Venture Partners. We will follow up as soon as possible.', true);
+      form.reset();
+      return;
+    }
+
+    const name = (data.get('fullName') as string)?.trim();
+    const email = (data.get('email') as string)?.trim();
+    const message = (data.get('message') as string)?.trim();
+
+    if (!name || !email || !message) {
+      show('Your request could not be sent. Please complete the required fields and try again, or contact Storm directly.', false);
+      return;
+    }
+
+    const inquiry = data.get('inquiryType') as string;
+    const labelMap: Record<string, string> = {
+      owner_investor: 'Owner / Investor',
+      tenant: 'Tenant',
+      general: 'General',
+    };
+
+    const lines = [
+      `Inquiry type: ${labelMap[inquiry] ?? inquiry}`,
+      `Name: ${name}`,
+      `Email: ${email}`,
+      data.get('phone') ? `Phone: ${data.get('phone')}` : null,
+      data.get('market') ? `Market: ${data.get('market')}` : null,
+      data.get('propertyType') ? `Property type: ${data.get('propertyType')}` : null,
+      '',
+      'Message:',
+      message,
+    ].filter(Boolean);
+
+    const to = form.dataset.email;
+    const subject = `Website inquiry — ${labelMap[inquiry] ?? 'General'} (${name})`;
+    const href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+
+    window.location.href = href;
+    show('Thanks. Your email client should open with your message ready to send to Storm Venture Partners. We will follow up as soon as possible.', true);
+    form.reset();
+  });
+</script>

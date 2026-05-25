@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import ProcessTimeline from '../components/ProcessTimeline.astro';
+import Faq from '../components/Faq.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { ownerOutcomes, ownerProcess } from '../data/services';
+import { faqs } from '../data/faqs';
+
+const ownerFaqs = faqs.filter((f) => f.audience === 'owner');
+
+const capabilities = [
+  {
+    title: 'Leasing & marketing',
+    description:
+      'Listing, pricing, showings, screening, and placement focused on qualified, longer-term residents.',
+  },
+  {
+    title: 'Financials & reporting',
+    description:
+      'Rent collection, owner statements, and clear performance visibility you can act on.',
+  },
+  {
+    title: 'Maintenance & vendor management',
+    description:
+      'Coordinated repairs with vetted vendors and a single point of accountability.',
+  },
+  {
+    title: 'Resident experience',
+    description:
+      'Responsive resident support that protects retention and the property’s reputation.',
+  },
+  {
+    title: 'Compliance & documentation',
+    description:
+      'Disciplined records and process to help keep operations on standard.',
+  },
+  {
+    title: 'Portfolio coverage',
+    description:
+      'One operating partner across San Antonio, Dallas, Austin, Tampa, and Jacksonville.',
+  },
+];
+---
+<BaseLayout
+  title="Owner / Investor Services"
+  description="Storm Venture Partners is built for owners and investors—asset protection, transparent reporting, leasing support, and maintenance coordination across five high-growth markets."
+>
+  <PageHero
+    eyebrow="For owners & investors"
+    title="Management built around your return on investment"
+    subtitle="Storm is structured for owners and investors first: protect the asset, keep occupancy strong, and give you the reporting and communication to make confident decisions."
+    primaryLabel="Request a Management Conversation"
+    primaryHref="#lead"
+    secondaryLabel="Contact Storm"
+    secondaryHref="/contact"
+  />
+
+  <!-- OUTCOMES -->
+  <section class="section">
+    <div class="container">
+      <SectionIntro
+        eyebrow="Outcomes that matter"
+        heading="What you get from Storm"
+        body="Five outcomes anchor every owner engagement."
+      />
+      <div class="grid grid-3">
+        {ownerOutcomes.map((o) => <FeatureCard title={o.title} description={o.description} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITY MODULES -->
+  <section class="section section--muted">
+    <div class="container">
+      <SectionIntro
+        eyebrow="Capabilities in detail"
+        heading="A complete operating stack"
+        body="The components that make full-service management work for an owner portfolio."
+      />
+      <div class="grid grid-3">
+        {capabilities.map((c) => <FeatureCard title={c.title} description={c.description} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section">
+    <div class="container">
+      <SectionIntro
+        eyebrow="The process"
+        heading="From first conversation to active management"
+        body="A structured onboarding that gets your property managed without guesswork."
+      />
+      <ProcessTimeline steps={ownerProcess} />
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="section section--dark">
+    <div class="container container-narrow text-center">
+      <SectionIntro
+        eyebrow="Credibility"
+        heading="Built on operating discipline"
+        body="Storm earns confidence through clear communication, market coverage, and a disciplined owner experience—without relying on inflated claims."
+        align="center"
+      />
+      <div style="max-width:640px;margin-inline:auto;text-align:left;">
+        <div class="proof-note">
+          <p>
+            Storm prioritizes disciplined reporting, responsive operations, and a
+            direct management conversation over inflated or unverified claims.
+          </p>
+          <p>
+            Owners can evaluate fit through the service model, the markets we serve,
+            and a direct conversation about the property itself.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--muted">
+    <div class="container container-narrow">
+      <SectionIntro eyebrow="Owner FAQ" heading="Common owner questions" align="center" />
+      <Faq items={ownerFaqs} />
+    </div>
+  </section>
+
+  <!-- LEAD CAPTURE -->
+  <section class="section" id="lead">
+    <div class="container container-narrow">
+      <SectionIntro
+        eyebrow="Start the conversation"
+        heading="Tell us about your property"
+        body="Share a few details and we'll follow up with clear next steps. Your message routes directly to our team."
+      />
+      <ContactForm defaultInquiry="owner_investor" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .proof-note {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+    color: var(--text-on-dark-muted);
+  }
+  .proof-note p {
+    margin: 0;
+  }
+  .proof-note p + p {
+    margin-top: 0.75rem;
+  }
+</style>

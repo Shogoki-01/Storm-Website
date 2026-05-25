@@ -1,0 +1,60 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  cta: string;
+  external?: boolean;
+}
+const { title, description, href, cta, external = false } = Astro.props;
+---
+<a
+  class="card card--hover quick-action"
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  <div>
+    <h3>{title}</h3>
+    <p>{description}</p>
+  </div>
+  <span class="quick-cta">
+    {cta}
+    <span aria-hidden="true">→</span>
+  </span>
+</a>
+
+<style>
+  .quick-action {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+  }
+  .quick-action:hover {
+    text-decoration: none;
+  }
+  .quick-action h3 {
+    margin-bottom: 0.4rem;
+  }
+  .quick-action p {
+    color: var(--text-muted);
+    margin: 0;
+  }
+  .quick-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--accent-strong);
+  }
+  .quick-action:hover .quick-cta span {
+    transform: translateX(3px);
+  }
+  .quick-cta span {
+    transition: transform 0.16s ease;
+  }
+</style>

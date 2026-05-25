@@ -1,0 +1,46 @@
+You are operating inside the reference repo /root/projects/storm-venture-pm-web/reference/the-architect and must follow its workflow for Phase 1 planning only.
+
+Project brief:
+- Brand: Storm Venture Partners
+- Goal: create a premium marketing website / lead-generation site for a property management company
+- Service areas: San Antonio, Dallas, Austin (Texas) and Tampa, Jacksonville (Florida)
+- Desired visual direction: premium property management company design with dark blue, blue, white colors
+- The client expects more questions later, but for now we should ask only the first 3 most valuable questions
+- No code, no blueprint generation, planning only
+
+Before answering, read and use the repo guidance that matters here, especially:
+- CLAUDE.md
+- questions/phase-1-discovery.md
+- questions/phase-2-branches.md
+- knowledge/archetypes/marketing-site.md
+- any relevant building blocks you need for a strong initial recommendation
+
+Then produce a concise markdown document with exactly these sections and nothing else:
+
+# Phase 1 Planning Question Pack
+
+## 1) Recommended Site Archetype
+- State the archetype
+- Brief rationale grounded in the brief and the repo workflow
+
+## 2) Initial Architecture Recommendation
+- Give an opinionated initial recommendation suitable for a premium marketing / lead-gen website
+- Keep it high-level and planning-only
+- Include framework, styling approach, content approach, forms/lead capture approach, analytics/SEO posture, and hosting recommendation
+- Mention any smart caveats where later answers could change the architecture
+
+## 3) Discovery Questions to Ask Now
+- Provide exactly 3 questions
+- Phrase them conversationally, like something we would send directly to the client
+- These should be the 3 highest-value questions to unlock the next planning step
+
+## 4) Default Assumptions If The User Does Not Answer
+- Provide practical defaults we can proceed with for now
+- Keep them aligned with the repo's recommended marketing-site workflow and the Storm Venture Partners brief
+
+Requirements:
+- English
+- Concise but useful
+- Do not ask more than 3 questions
+- No code blocks unless truly necessary
+- No implementation steps beyond planning recommendations

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Button from '../components/Button.astro';
+import { coreServices } from '../data/services';
+
+const standards = [
+  {
+    title: 'Responsive communication',
+    description: 'Clear points of contact and proactive updates—no chasing for answers.',
+  },
+  {
+    title: 'Documented operations',
+    description: 'Consistent processes and records that keep management on standard.',
+  },
+  {
+    title: 'Market-aware decisions',
+    description: 'Pricing and leasing informed by the realities of each local market.',
+  },
+  {
+    title: 'Owner reporting',
+    description: 'Regular performance reporting so you always understand your property.',
+  },
+];
+---
+<BaseLayout
+  title="Services"
+  description="Storm Venture Partners delivers full-service property management—leasing, rent collection, maintenance coordination, and owner reporting across San Antonio, Dallas, Austin, Tampa, and Jacksonville."
+>
+  <PageHero
+    eyebrow="Services"
+    title="Full-service property management, end to end"
+    subtitle="From leasing to maintenance to owner reporting, Storm handles the operating cycle so your investment is protected and your time is your own."
+    primaryLabel="Talk to Storm"
+    primaryHref="/contact"
+    secondaryLabel="See Owner / Investor Services"
+    secondaryHref="/owner-investor-services"
+  />
+
+  <section class="section">
+    <div class="container">
+      <SectionIntro
+        eyebrow="Core capabilities"
+        heading="What we handle for owners"
+        body="Each service is designed around protecting the asset and reducing the day-to-day burden on owners."
+      />
+      <div class="grid grid-3">
+        {coreServices.map((s) => <FeatureCard title={s.title} description={s.description} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--muted">
+    <div class="container">
+      <SectionIntro
+        eyebrow="What clients can expect"
+        heading="Operating standards across every engagement"
+        body="The same disciplined standards apply whether you own one property or a multi-market portfolio."
+      />
+      <div class="grid grid-4">
+        {standards.map((s) => <FeatureCard title={s.title} description={s.description} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container-narrow text-center">
+      <SectionIntro
+        eyebrow="Built for the primary audience"
+        heading="Owners and investors get a dedicated path"
+        body="Looking for deeper detail on outcomes, process, and what working with Storm looks like for your portfolio?"
+        align="center"
+      />
+      <Button href="/owner-investor-services">Explore Owner / Investor Services</Button>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Ready to hand off the operations?"
+    body="Start a conversation and we'll outline how Storm would manage your property."
+  />
+</BaseLayout>

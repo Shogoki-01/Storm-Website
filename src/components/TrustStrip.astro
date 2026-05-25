@@ -1,0 +1,68 @@
+---
+/**
+ * Trust / proof strip. v1 leans on specificity and clarity rather than
+ * unverified stats. Keep the module confidence-building without exposing
+ * staging/status language to customers when hard proof assets are still pending.
+ */
+import { markets } from '../data/site';
+
+interface TrustItem {
+  value: string;
+  label: string;
+}
+
+const items: TrustItem[] = [
+  { value: String(markets.length), label: 'Markets served across TX & FL' },
+  { value: 'Full-service', label: 'Leasing, collections & maintenance' },
+  { value: 'Owner-first', label: 'Reporting & communication discipline' },
+  { value: 'Responsive', label: 'Resident support with owner visibility' },
+];
+---
+<div class="trust-strip">
+  {
+    items.map((item) => (
+      <div class="trust-item">
+        <span class="trust-value">
+          {item.value}
+        </span>
+        <span class="trust-label">{item.label}</span>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .trust-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .trust-value {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .trust-label {
+    font-size: 0.9rem;
+    color: var(--text-on-dark-muted);
+  }
+  @media (max-width: 760px) {
+    .trust-strip {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

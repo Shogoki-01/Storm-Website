@@ -1,0 +1,70 @@
+---
+import Button from './Button.astro';
+interface Props {
+  heading: string;
+  body?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+const {
+  heading,
+  body,
+  primaryLabel = 'Talk to Storm',
+  primaryHref = '/contact',
+  secondaryLabel,
+  secondaryHref,
+} = Astro.props;
+---
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>{heading}</h2>
+      {body && <p class="lead">{body}</p>}
+    </div>
+    <div class="cta-actions">
+      <Button href={primaryHref} variant="on-dark">{primaryLabel}</Button>
+      {secondaryLabel && secondaryHref && (
+        <Button href={secondaryHref} variant="ghost-dark">{secondaryLabel}</Button>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-950));
+    color: var(--text-on-dark);
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+  .cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .cta-band h2 {
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+  .cta-band .lead {
+    color: var(--text-on-dark-muted);
+    margin: 0;
+  }
+  .cta-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 760px) {
+    .cta-actions {
+      width: 100%;
+    }
+    .cta-actions :global(.btn) {
+      flex: 1;
+    }
+  }
+</style>

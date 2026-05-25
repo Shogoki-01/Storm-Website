@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import EmergencyCallout from '../components/EmergencyCallout.astro';
+import Button from '../components/Button.astro';
+import { site } from '../data/site';
+import { externalReady, mailto } from '../data/helpers';
+
+const maintReady = externalReady(site.maintenanceUrl);
+
+const steps = [
+  {
+    n: '1',
+    title: 'Confirm it is not an emergency',
+    body: 'If the issue threatens safety or risks major damage, follow the emergency guidance above instead.',
+  },
+  {
+    n: '2',
+    title: 'Gather the details',
+    body: 'Note what is happening, where, and when it started. Photos or a short video help us respond faster.',
+  },
+  {
+    n: '3',
+    title: 'Submit your request',
+    body: 'Send your request through the official maintenance destination so it is tracked and routed correctly.',
+  },
+  {
+    n: '4',
+    title: 'Stay reachable',
+    body: 'Keep your phone and email available so we can coordinate access and updates.',
+  },
+];
+
+const prepare = [
+  'A clear description of the problem',
+  'The exact location (room, unit, area)',
+  'When the issue started and whether it is getting worse',
+  'Photos or video if it helps explain the issue',
+  'The best way and time to reach you',
+  'Any access notes (pets, gate codes, preferred entry)',
+];
+---
+<BaseLayout
+  title="Maintenance Request Guidance"
+  description="How Storm Venture Partners residents should handle maintenance issues—emergency vs. non-emergency steps, what to prepare, and where to submit a request."
+  noStructuredData
+>
+  <PageHero
+    variant="utility"
+    eyebrow="For residents"
+    title="Maintenance Request Guidance"
+    subtitle="How to report an issue, what counts as an emergency, and what to have ready before you submit."
+  />
+
+  <section class="section">
+    <div class="container container-narrow stack">
+      <EmergencyCallout />
+
+      <div>
+        <SectionIntro
+          eyebrow="Step by step"
+          heading="How to submit a non-emergency request"
+        />
+        <ol class="steps">
+          {
+            steps.map((s) => (
+              <li class="step">
+                <span class="step-n">{s.n}</span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div>
+        <SectionIntro
+          eyebrow="Before you submit"
+          heading="Information to prepare"
+        />
+        <ul class="prepare-list">
+          {prepare.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+
+      <div class="card response-card">
+        <h3>Response expectations &amp; after-hours</h3>
+        <p>
+          Non-emergency requests are handled during business hours in the order
+          received and by priority. For urgent, safety-related issues outside of
+          business hours, follow the emergency guidance at the top of this page.
+        </p>
+      </div>
+
+      <!-- SUBMIT CTA -->
+      <div class="submit-block">
+        <h3>Ready to submit?</h3>
+        {
+          maintReady ? (
+            <>
+              <p>Use the official maintenance request destination to submit and track your request.</p>
+              <Button href={site.maintenanceUrl} external>Submit a Maintenance Request</Button>
+            </>
+          ) : (
+            <>
+              <div class="support-note">
+                <strong>Maintenance support by email</strong>
+                <p style="margin:0.5rem 0 0;font-size:0.92rem;">
+                  If the online maintenance portal is not available for your property,
+                  email the details of the issue and our team will route the request
+                  directly.
+                </p>
+              </div>
+              <div style="margin-top:1rem;">
+                <Button href={mailto('Maintenance request')}>Email your maintenance request</Button>
+              </div>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+  }
+  .step-n {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent-strong);
+    color: #fff;
+    font-weight: 700;
+  }
+  .step h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.1rem;
+  }
+  .step p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .prepare-list {
+    columns: 2;
+    column-gap: 2rem;
+    padding-left: 1.2rem;
+    color: var(--text-muted);
+  }
+  .prepare-list li {
+    margin-bottom: 0.5rem;
+  }
+  .response-card {
+    border-left: 4px solid var(--accent);
+  }
+  .response-card h3 {
+    margin-bottom: 0.4rem;
+  }
+  .response-card p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .submit-block {
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+  }
+  .submit-block h3 {
+    margin-bottom: 0.6rem;
+  }
+  .support-note {
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+    color: var(--text-muted);
+  }
+  @media (max-width: 560px) {
+    .prepare-list {
+      columns: 1;
+    }
+  }
+</style>
